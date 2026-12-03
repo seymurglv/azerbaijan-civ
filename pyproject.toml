@@ -1,0 +1,11 @@
+[project]
+name = "azerbaijan-civ"
+version = "0.1.0"
+description = "A strategy-game-style map of the real Azerbaijan"
+requires-python = ">=3.11"
+dependencies = [
+    "xlrd>=2.0.2",
+]  # standard library only, on purpose
+
+[tool.uv]
+package = false
