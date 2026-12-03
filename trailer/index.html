@@ -1,0 +1,63 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Stage ground (indigo)","default":"#161d36"},
+    {"id":"color-ink","type":"color","label":"Text (ivory)","default":"#f2e7cf"},
+    {"id":"color-accent","type":"color","label":"Accent (saffron)","default":"#f0c96e"},
+    {"id":"color-madder","type":"color","label":"Madder","default":"#9e2f27"},
+    {"id":"font-display","type":"string","label":"Display font","default":"EB Garamond"},
+    {"id":"site-url","type":"string","label":"Site address","default":"seymurglv.github.io/azerbaijan-civ"},
+    {"id":"claim","type":"string","label":"Claim line","default":"Every tile is real data"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #161d36;
+        --color-ink: #f2e7cf;
+        --color-accent: #f0c96e;
+        --color-madder: #9e2f27;
+        --font-display: "EB Garamond";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #09192b; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <!-- scenes -->
+      <div id="lenses" data-composition-id="lenses" data-composition-src="compositions/lenses.html"
+        data-start="0" data-duration="12.555" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="city" data-composition-id="city" data-composition-src="compositions/city.html"
+        data-start="12.555" data-duration="7.09" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="site" data-composition-id="site" data-composition-src="compositions/site.html"
+        data-start="19.645" data-duration="4.37" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="24.015" data-duration="5.985" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- sound effects: each peak lands one frame after its picture -->
+      <audio id="sfx-tick-1" class="clip" src="assets/sfx/soft-ui-tick.mp3" data-start="0.538" data-duration="0.24" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx-tick-2" class="clip" src="assets/sfx/soft-ui-tick.mp3" data-start="2.718" data-duration="0.24" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-tick-3" class="clip" src="assets/sfx/soft-ui-tick.mp3" data-start="4.898" data-duration="0.24" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx-tick-4" class="clip" src="assets/sfx/soft-ui-tick.mp3" data-start="7.078" data-duration="0.24" data-volume="0.45" data-track-index="3"></audio>
+      <audio id="sfx-tick-5" class="clip" src="assets/sfx/soft-ui-tick.mp3" data-start="8.718" data-duration="0.24" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-click-1" class="clip" src="assets/sfx/mouse-click.mp3" data-media-start="1.78" data-start="12.529" data-duration="0.4" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-click-2" class="clip" src="assets/sfx/mouse-click.mp3" data-media-start="0.91" data-start="14.716" data-duration="0.3" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.297" data-duration="1.0" data-volume="0.4" data-fade-out="0.3" data-track-index="3"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/sfx/whoosh.mp3" data-media-start="0.1" data-start="23.379" data-duration="0.8" data-volume="0.3" data-fade-out="0.3" data-track-index="3"></audio>
+      <audio id="sfx-impact" class="clip" src="assets/sfx/deep-impact-hit.mp3" data-start="23.958" data-duration="0.37" data-volume="0.6" data-track-index="4"></audio>
+
+      <!-- music: 110 bpm; its section B starts at 8.735 with the earthquakes lens -->
+      <audio id="bgm" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="30" data-volume="0.9" data-fade-out="1.6" data-track-index="5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

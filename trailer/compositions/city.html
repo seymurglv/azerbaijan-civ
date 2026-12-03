@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #09192b; }
+    #root .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root .cam, #root .settle { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #panel-settle { transform-origin: 960px 540px; }
+    #cv-cam { transform-origin: 0 0; }
+    #cv-settle { transform-origin: 1725px 221px; }
+    #city-cursor { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #city-cursor-in { position: absolute; left: 0; top: 0; width: 40px; height: 58px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="city" data-width="1920" data-height="1080">
+    <!-- the real quick panel after a click on Bakı (the camera flies to the city) -->
+    <div id="city-panel" class="clip" data-start="0" data-duration="2.18" data-track-index="1">
+      <div id="panel-settle" class="settle">
+        <img class="shot" src="assets/img/ui-baki-panel.jpg" alt="" />
+      </div>
+    </div>
+    <!-- the real City View after "Open City View" -->
+    <div id="city-view" class="clip" data-start="2.18" data-duration="4.91" data-track-index="1">
+      <div id="cv-cam" class="cam">
+        <div id="cv-settle" class="settle">
+          <img class="shot" src="assets/img/ui-cityview-baki.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+    <div id="city-cursor" class="clip" data-start="0" data-duration="2.18" data-track-index="2" style="z-index: 5">
+      <svg id="city-cursor-in" viewBox="0 0 20 29" aria-hidden="true">
+        <path d="M1 1 L1 23.5 L6.6 18.4 L10.4 27.2 L14 25.6 L10.2 17 L17.6 17 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // match cut on the click: the new screen comes in slightly large and settles
+    tl.fromTo("#panel-settle", { scale: 1.04 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+    // the pointer stays put while the camera lands, then goes to "Open City View" and presses
+    tl.fromTo("#city-cursor-in", { x: 1168, y: 468, scale: 1 }, { x: 1168, y: 468, duration: 0.01 }, 0);
+    tl.to("#city-cursor-in", { x: 1640, y: 224, duration: 0.6, ease: "power3.inOut" }, 0.9);
+    tl.to("#city-cursor-in", { scale: 0.86, duration: 0.05, ease: "power2.in" }, 2.09);
+    tl.to("#city-cursor-in", { scale: 1, duration: 0.04, ease: "power2.out" }, 2.14);
+    // City View arrives from the button and settles
+    tl.fromTo("#cv-settle", { scale: 1.04 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 2.18);
+    // push in 2x onto the panel: header, overview and the yields with their ranks
+    tl.fromTo("#cv-cam", { scale: 1, x: 0, y: 0 }, { scale: 2, x: -1920, y: -100, duration: 0.55, ease: "power2.inOut" }, 2.73);
+    // pan down to living standards against Azerbaijan and the land mix
+    tl.to("#cv-cam", { y: -600, duration: 0.5, ease: "power2.inOut" }, 4.91);
+    window.__timelines["city"] = tl;
+  </script>
+</template>

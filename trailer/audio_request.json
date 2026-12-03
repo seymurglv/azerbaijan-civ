@@ -1,0 +1,4 @@
+{
+  "lines": [ { "id": "fx", "text": "", "sfx": ["mouse click", "soft ui tick", "whoosh", "deep impact hit"] } ],
+  "bgm": { "mode": "retrieve", "query": "steady hand drum pulse with plucked strings, warm and driving, building, 115 bpm" }
+}

@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #09192b; font-family: var(--font-display, "EB Garamond"), "Noto Sans", serif; }
+    #root .plate { position: absolute; left: -452px; top: 0; width: 2400px; height: 1080px; }
+    #lens-scrim { position: absolute; left: 1100px; top: 0; width: 740px; height: 1080px;
+      background: radial-gradient(ellipse 62% 48% at 62% 50%, rgba(9, 25, 43, 0.78), rgba(9, 25, 43, 0) 100%); }
+    #root .copy { position: absolute; left: 1330px; top: 330px; width: 490px; }
+    #root .copy .name { font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: 0.16em; color: var(--color-accent, #f0c96e); text-transform: uppercase; }
+    #root .copy .fig { margin-top: 22px; font-weight: 700; font-size: 132px; line-height: 1; color: var(--color-ink, #f2e7cf); font-variant-numeric: lining-nums; }
+    #root .copy .cap { margin-top: 16px; font-style: italic; font-size: 40px; line-height: 1.15; color: #d5c6a4; }
+    #lens-cursor { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #lens-cursor-in { position: absolute; left: 0; top: 0; width: 40px; height: 58px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="lenses" data-width="1920" data-height="1080">
+    <!-- real 2x renders of the site's map, one per lens, same camera -->
+    <img id="pl-terrain-a" class="clip plate" src="assets/img/plate-terrain.jpg" data-start="0" data-duration="0.555" data-track-index="1" alt="" />
+    <img id="pl-density" class="clip plate" src="assets/img/plate-density.jpg" data-start="0.555" data-duration="2.18" data-track-index="1" alt="" />
+    <img id="pl-wage" class="clip plate" src="assets/img/plate-wage.jpg" data-start="2.735" data-duration="2.18" data-track-index="1" alt="" />
+    <img id="pl-doctors" class="clip plate" src="assets/img/plate-doctors.jpg" data-start="4.915" data-duration="2.18" data-track-index="1" alt="" />
+    <img id="pl-forest" class="clip plate" src="assets/img/plate-forest.jpg" data-start="7.095" data-duration="1.64" data-track-index="1" alt="" />
+    <img id="pl-quakes" class="clip plate" src="assets/img/plate-earthquakes.jpg" data-start="8.735" data-duration="3.13" data-track-index="1" alt="" />
+    <img id="pl-terrain-b" class="clip plate" src="assets/img/plate-terrain.jpg" data-start="11.465" data-duration="1.09" data-track-index="2" style="z-index: 2" alt="" />
+
+    <div id="lens-scrim" data-layout-ignore style="z-index: 3"></div>
+
+    <!-- one real figure per lens, from web/data -->
+    <div id="lc-title" class="clip copy" data-start="0" data-duration="0.555" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name">Azərbaycan</div><div class="fig">75</div><div class="cap">rayons and cities on one hex map</div></div>
+    </div>
+    <div id="lc-pop" class="clip copy" data-start="0.555" data-duration="2.18" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name l1">Population</div><div class="fig l2">2.4M</div><div class="cap l3">people in Bakı</div></div>
+    </div>
+    <div id="lc-wage" class="clip copy" data-start="2.735" data-duration="2.18" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name l1">Wage</div><div class="fig l2">₼1,383</div><div class="cap l3">average monthly wage, Bakı</div></div>
+    </div>
+    <div id="lc-doctors" class="clip copy" data-start="4.915" data-duration="2.18" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name l1">Doctors</div><div class="fig l2">49</div><div class="cap l3">per 10,000 people in Naxçıvan</div></div>
+    </div>
+    <div id="lc-forest" class="clip copy" data-start="7.095" data-duration="1.64" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name l1">Forest</div><div class="fig l2">72%</div><div class="cap l3">of Balakən is tree cover</div></div>
+    </div>
+    <div id="lc-quakes" class="clip copy" data-start="8.735" data-duration="2.73" data-track-index="3" style="z-index: 4">
+      <div class="in"><div class="name l1">Earthquakes</div><div class="fig l2">23</div><div class="cap l3">M4+ quakes near Şamaxı since 2000</div></div>
+    </div>
+
+    <!-- the pointer that clicks Bakı -->
+    <div id="lens-cursor" class="clip" data-start="11.465" data-duration="1.09" data-track-index="4" style="z-index: 6">
+      <svg id="lens-cursor-in" viewBox="0 0 20 29" aria-hidden="true">
+        <path d="M1 1 L1 23.5 L6.6 18.4 L10.4 27.2 L14 25.6 L10.2 17 L17.6 17 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // each lens line arrives with the cut: whole-line blur 8 px -> 0, 0.15 s, lines 0.06 s apart; it lands and holds
+    const lines = [["#lc-pop", 0.555], ["#lc-wage", 2.735], ["#lc-doctors", 4.915], ["#lc-forest", 7.095], ["#lc-quakes", 8.735]];
+    for (const [id, t] of lines) {
+      ["l1", "l2", "l3"].forEach((c, i) => {
+        tl.fromTo(`${id} .${c}`, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, t + i * 0.06);
+      });
+    }
+    // the earthquakes line leaves as the map floods back to terrain
+    tl.to("#lc-quakes .in", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 11.465);
+    // colour flood back to terrain: the same map re-colours
+    tl.fromTo("#pl-terrain-b", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 11.465);
+    tl.fromTo("#lens-scrim", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 11.465);
+    // pointer: in from the bottom right, onto the Bakı banner, press
+    tl.fromTo("#lens-cursor-in", { x: 1830, y: 1120, scale: 1 }, { x: 1168, y: 468, duration: 0.6, ease: "power3.inOut" }, 11.6);
+    tl.to("#lens-cursor-in", { scale: 0.86, duration: 0.05, ease: "power2.in" }, 12.46);
+    tl.to("#lens-cursor-in", { scale: 1, duration: 0.04, ease: "power2.out" }, 12.51);
+    window.__timelines["lenses"] = tl;
+  </script>
+</template>

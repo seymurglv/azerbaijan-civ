@@ -1,0 +1,23 @@
+# SPEC: Azerbaijan Civ trailer (storyline A, "One frame, ten lenses")
+
+GOAL:    a viewer scrolling X or Reddit gets "Azerbaijan as a strategy game, every tile is real data" in 2 s, watches the lenses flip, and reads the URL at the end.
+OUTPUT:  HyperFrames, 1920 x 1080, 30 fps.
+TIME:    30 s x 30 = 900 frames. Music 110 bpm, a beat every 0.545 s (16.4 frames), using the tracker's beat times (assets/bgm/track.mp3): lens cuts at 0.555, 2.735, 4.915, 7.095, 8.735 (section B starts), colour flood at 11.465, clicks at 12.555 and 14.735, push-ins at 15.285 and 17.465, pull-back at 19.645, zoom through at 23.465, end card from 24.015. The music tail ends at 28.15.
+LOOK:    the site's own carpet palette (web/css/style.css): ground indigo #161d36 (end card, browser stage) and the map's own vignette #09192b (lens scene); ink ivory #f2e7cf; secondary ink #c1b08f; accent saffron #f0c96e (lens names, the one highlighted figure, the URL); madder #9e2f27 for the carpet band and the medallion. Display face EB Garamond 700, lens names 44 px caps with 0.16 em tracking, figures 150 px with lining numerals, captions EB Garamond italic 40 px. The medium is the site itself: real 2x renders of the hex map (assets/img/plate-*.jpg, 4800 x 2160, shown at 0.5) and real 2x screenshots (ui-*.jpg, 3840 x 2160). The carpet band (madder ground, saffron guard lines, ivory lozenges, turquoise dots, 20 px tall) is the only ornament, as on the site's top bar. No grain, no glow; the one shadow is under the browser window (0 30 px 80 px, 45% black).
+OBJECTS: the hex map with its city banners (from the site); a mouse pointer (white arrow, 1.5 px black outline, 56 px tall, 5% of the frame); the Bakı quick panel and its "Open City View" button (screenshot); the City View (screenshot); a browser window (#20294c chrome, 3 dots, address bar with the real URL) holding the City View; the buta medallion (the site's own mark: saffron ring, madder disc, ivory buta).
+MOTION:  cuts between lenses are hard cuts on the beat (0 ms set). Arrivals expo.out 0.5-0.6 s; camera moves power2.inOut 0.5 s; zoom through power3.in 0.55 s; the pointer travels on power3.inOut 0.45-0.6 s and presses with a 0.08 s scale 1 -> 0.86 -> 1. Text enters as a whole-line blur 8 px -> 0 in 0.15 s, lands dead still, exits with the cut. Screens arriving after a click start at scale 1.04 and settle to 1 in 0.6 s expo.out.
+SHOTS:
+  1. 0.000-0.555   terrain plate, whole country, banners up. Frame 0 is the thumbnail. Silence of type.
+  2. 0.555-2.735   hard cut to Population. "POPULATION / 2.4M / people in Bakı" lands on the sea at right. Tick.
+  3. 2.735-4.915   Wage. "WAGE / ₼1,383 / average monthly wage, Bakı". Tick.
+  4. 4.915-7.095   Doctors. "DOCTORS / 49 / per 10,000 people in Naxçıvan". Tick.
+  5. 7.095-8.735   Forest. "FOREST / 72% / of Balakən is tree cover". Tick.
+  6. 8.735-11.465  Earthquakes (music opens up). "EARTHQUAKES / 23 / M4+ quakes near Şamaxı since 2000". Tick.
+  7. 11.465-12.555 colour flood back to terrain (0.4 s power2.inOut), the pointer enters from bottom right and lands on the Bakı banner; click at 12.555.
+  8. 12.555-14.735 match cut on the click: the quick panel screenshot arrives with its Bakı banner under the pointer, then settles to its own framing; the pointer moves to "Open City View" and clicks at 14.735.
+  9. 14.735-19.645 match cut to the City View, settles; at 15.285 a 2x push onto the yields row (real values and ranks), at 17.465 a pan down to the living standards (wage, income, doctors, unemployment against Azerbaijan).
+ 10. 19.645-23.465 pull back: the City View shrinks into a browser window at 78% of the frame width on the indigo stage with the carpet band top and bottom; "Every tile is real data" lands above it at 20.185. Whoosh.
+ 11. 23.465-24.015 zoom through the site's own top-bar emblem into the end card (power3.in). Whoosh.
+ 12. 24.015-30.000 end card: the medallion's buta fills from the bottom (0.5 s), "AZƏRBAYCAN" wipes in left to right at 24.555, the URL at 25.105, then "After Andrej Karpathy's USA Civ"; hold to 30. Impact on the mark.
+BANNED:  the spec.md defaults (dark void with floating things, glow, gradients, cream-paper serif look, everything fading and sliding up, titles moving after they land, corner labels, three cards, docked logo); also: any invented UI element inside the site's screens; any number not in web/data; a title over a dimmed screenshot; crossfades between worlds.
+QA:      0.0 (thumbnail reads as a map of Azerbaijan), 1.6, 3.8, 6.0, 8.0, 10.0 (each lens with its line readable at phone width), 12.5 and 12.7 (click seam), 14.7 and 14.9 (second seam), 16.5 and 18.5 (yields and living standards at >= 26 px), 21.5 (claim + browser), 23.8 (zoom through), 27.5 (end card).

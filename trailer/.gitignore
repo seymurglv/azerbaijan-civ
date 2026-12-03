@@ -1,0 +1,7 @@
+# HyperFrames caches and local state
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+
+# HeyGen catalog music: licensed for this video, not for redistribution
+assets/bgm/track.mp3

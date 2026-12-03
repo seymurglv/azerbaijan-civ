@@ -1,0 +1,5 @@
+{"id":"bgm_001","type":"bgm","path":"assets/bgm/track.mp3","source":"search","description":"steady hand drum pulse with plucked strings, warm and driving, building, 115 bpm","duration":30,"provenance":{"provider":"heygen","prompt":"steady hand drum pulse with plucked strings, warm and driving, building, 115 bpm"}}
+{"id":"sfx_001","type":"sfx","path":"assets/sfx/mouse-click.mp3","source":"search","description":"mouse click","duration":2.3,"provenance":{"provider":"openverse.audio","prompt":"mouse click"}}
+{"id":"sfx_002","type":"sfx","path":"assets/sfx/soft-ui-tick.mp3","source":"search","description":"soft ui tick","duration":0.2,"provenance":{"provider":"openverse.audio","prompt":"soft ui tick"}}
+{"id":"sfx_003","type":"sfx","path":"assets/sfx/whoosh.mp3","source":"search","description":"whoosh","duration":3.2,"provenance":{"provider":"openverse.audio","prompt":"whoosh"}}
+{"id":"sfx_004","type":"sfx","path":"assets/sfx/deep-impact-hit.mp3","source":"search","description":"deep impact hit","duration":0.4,"provenance":{"provider":"openverse.audio","prompt":"deep impact hit"}}

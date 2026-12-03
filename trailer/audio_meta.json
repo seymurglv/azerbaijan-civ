@@ -1,0 +1,69 @@
+{
+  "tts_provider": null,
+  "voice_id": null,
+  "voice_credit": null,
+  "bgm": {
+    "path": "assets/bgm/track.mp3",
+    "volume": 0.9,
+    "query": "steady hand drum pulse with plucked strings, warm and driving, building, 115 bpm",
+    "mode": "retrieve",
+    "duration_s": 30
+  },
+  "bgm_pending": false,
+  "bgm_provider": "heygen",
+  "bgm_pid": null,
+  "bgm_log": null,
+  "bgm_mode": "retrieve",
+  "bgm_target_duration_s": null,
+  "bgm_seed_duration_s": null,
+  "bgm_loop_count": null,
+  "bgm_replaces": null,
+  "voices": [],
+  "sfx": [
+    {
+      "id": "fx",
+      "name": "mouse click",
+      "file": "assets/sfx/mouse-click.mp3",
+      "source": "openverse",
+      "duration_s": 2.31,
+      "license": "cc0",
+      "credit": "\"Mouse click sounds\" by Masgame is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "soft ui tick",
+      "file": "assets/sfx/soft-ui-tick.mp3",
+      "source": "openverse",
+      "duration_s": 0.238,
+      "license": "cc0",
+      "credit": "\"Soft UI Button Click\" by Jummit is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "whoosh",
+      "file": "assets/sfx/whoosh.mp3",
+      "source": "openverse",
+      "duration_s": 3.155,
+      "license": "cc0",
+      "credit": "\"Deep Whoosh #1\" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "deep impact hit",
+      "file": "assets/sfx/deep-impact-hit.mp3",
+      "source": "openverse",
+      "duration_s": 0.37,
+      "license": "cc0",
+      "credit": "\"Deep Cut / Slash / Gash\" by SypherZent is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    }
+  ],
+  "total_duration_s": 0
+}
