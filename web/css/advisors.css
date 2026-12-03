@@ -35,7 +35,7 @@
 .adv-h4 { margin: 10px 0 4px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); font-weight: 600; }
 .adv-callout {
   margin: 0 16px 4px; padding: 7px 10px; font-size: 12px; color: var(--ink); border-radius: 4px;
-  background: rgba(214,162,67,.09); border-left: 3px solid var(--adv);
+  background: rgba(214,162,67,.09); border: 1px solid rgba(214,162,67,.3);
 }
 .adv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 8px; }
 
